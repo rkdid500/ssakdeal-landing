@@ -124,12 +124,11 @@ const WHY: { n: string; title: string; body: string; note?: string; img: string;
 
 const GIFTS = [
   { img: "gifts/gift-tv.webp", brand: "삼성전자", name: "55인치 크리스탈 UHD TV" },
-  { img: "gifts/gift-vacuum.webp", brand: "LG전자", name: "오브제컬렉션 스틱청소기" },
-  { img: "gifts/gift-purifier.webp", brand: "LG전자", name: "퓨리케어 AI 공기청정기" },
+  { img: "gifts/gift-vacuum.webp", brand: "LG전자", name: "A7 Core 스틱청소기" }, // AS720WA
+  { img: "gifts/gift-purifier.webp", brand: "LG전자", name: "퓨리케어 360 Hit 공기청정기" }, // AS186HWWA
   { img: "gifts/gift-washer.webp", brand: "삼성전자", name: "드럼세탁기 9kg" },
 ];
 const GIFTS_MORE = [
-  { cat: "생활가전", name: "삼성 비스포크 무선청소기" },
   { cat: "주방가전", name: "쿠쿠 IH 전기압력밥솥" },
 ];
 
