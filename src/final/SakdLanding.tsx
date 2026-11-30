@@ -40,6 +40,19 @@ const SITE = {
   kakaoUrl: "#", // 카카오톡 채널 상담 링크
 };
 
+/* 하단 회사 정보 (sakd.co.kr 하단과 동일) */
+const COMPANY = {
+  name: "제이에이치",
+  ceo: "양진혁",
+  bizNo: "349-03-03198",
+  mailOrderNo: "제 2025-대전서구-0038 호",
+  address: "대전광역시 서구 둔산로 137번길 21, 3층 331호 (둔산동)",
+  termsUrl: "https://sakd.co.kr/terms",
+  privacyUrl: "https://sakd.co.kr/privacy-policy",
+  marketingUrl: "https://sakd.co.kr/marketing-consent",
+  preconsentUrl: "https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000203285&YN=1",
+};
+
 /* 맨 위 한 줄 띠에 번갈아 나오는 문구 */
 const STRIP = ["같은 인터넷이라도, 받는 돈은 다르게", "설치 당일 1시간 이내 입금 완료", "더 받은 곳이 있다면 차액 200% 보장"];
 
@@ -1272,17 +1285,68 @@ function Footer({ asset }: { asset: AssetFn }) {
   return (
     <footer className="sk-foot">
       <div className="sk-wrap sk-foot__inner">
-        <img alt={SITE.name} className="sk-foot__logo" height={26} loading="lazy" src={asset("brand/logo-white.webp")} width={52} />
-        <div className="sk-foot__info">
-          <p>회사명: 싹딜 (오픈 전 입력) | 대표자: 오픈 전 입력</p>
-          <p>사업자번호: 오픈 전 입력 | 주소: 오픈 전 입력</p>
-          <p>
-            대표번호 {SITE.phone} | {SITE.hours}
+        <div className="sk-foot__brand">
+          <img alt={SITE.name} className="sk-foot__logo" height={26} loading="lazy" src={asset("brand/logo-white.webp")} width={52} />
+          <p className="sk-foot__slogan">
+            필요한 모든 것을,
+            <br />
+            가장 합리적인 선택으로
           </p>
+        </div>
+
+        <div className="sk-foot__info">
+          <h2 className="sk-foot__title">회사 정보</h2>
+          <dl className="sk-foot__dl">
+            <div>
+              <dt>사업자명</dt>
+              <dd>{COMPANY.name}</dd>
+              <dt>대표자</dt>
+              <dd>{COMPANY.ceo}</dd>
+            </div>
+            <div>
+              <dt>사업자등록번호</dt>
+              <dd>{COMPANY.bizNo}</dd>
+            </div>
+            <div>
+              <dt>통신판매업 신고번호</dt>
+              <dd>{COMPANY.mailOrderNo}</dd>
+            </div>
+            <div>
+              <dt>주소</dt>
+              <dd>{COMPANY.address}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <a
+          aria-label={`${COMPANY.name} 온라인판매점 사전승낙서 확인 (새 창)`}
+          className="sk-foot__badge"
+          href={COMPANY.preconsentUrl}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <img alt={`${COMPANY.name} 온라인판매점 사전승낙서 확인`} height={70} loading="lazy" src={asset("brand/preconsent.webp")} width={89} />
+        </a>
+
+        <div className="sk-foot__bottom">
           <p className="sk-foot__notice">
             표시된 금액은 가입 통신사·상품·결합 조건에 따라 달라질 수 있습니다. 상담 시 실제 지급 금액을 안내해 드립니다.
           </p>
-          <p className="sk-foot__copy">© 2026 {SITE.name}. ALL RIGHTS RESERVED.</p>
+          <ul className="sk-foot__links">
+            <li>
+              <a href={COMPANY.termsUrl} rel="noopener noreferrer" target="_blank">이용약관</a>
+            </li>
+            <li>
+              <a href={COMPANY.privacyUrl} rel="noopener noreferrer" target="_blank"><strong>개인정보처리방침</strong></a>
+            </li>
+            <li>
+              <a href={COMPANY.marketingUrl} rel="noopener noreferrer" target="_blank">마케팅 정보 수신 동의</a>
+            </li>
+            <li>
+              고객센터 <a href={`tel:${SITE.phoneTel}`}>{SITE.phone}</a>
+            </li>
+          </ul>
+          <p className="sk-foot__copy">© 2026 {SITE.name}. All rights reserved.</p>
         </div>
       </div>
     </footer>
