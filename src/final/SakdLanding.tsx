@@ -1325,7 +1325,7 @@ function Footer({ asset }: { asset: AssetFn }) {
           rel="noopener noreferrer"
           target="_blank"
         >
-          <img alt={`${COMPANY.name} 온라인판매점 사전승낙서 확인`} height={70} loading="lazy" src={asset("brand/preconsent.webp")} width={89} />
+          <img alt={`${COMPANY.name} 온라인판매점 사전승낙서 확인`} height={76} loading="lazy" src={asset("brand/preconsent.webp")} width={72} />
         </a>
 
         <div className="sk-foot__bottom">

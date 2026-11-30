@@ -2408,15 +2408,11 @@
 .sk-foot__badge {
   grid-area: badge;
   display: block;
-  padding: 4px;
-  overflow: hidden;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
 }
 .sk-foot__badge img {
   display: block;
-  width: 81px;
+  width: 72px;
   height: auto;
 }
 .sk-foot__badge:focus-visible {
